@@ -1734,16 +1734,16 @@ a.expedition:focus-visible {
 
 .expedition-cover img.expedition-media--checklist,
 .expedition-media--checklist {
-  background-color: #f3f6fb;
+  background-color: #242646;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 18%;
 }
 
 .expedition-cover img.expedition-media--voice,
 .expedition-media--voice {
-  background-color: #f4f3ee;
+  background-color: #302853;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 15%;
 }
 
 .expedition--proof .expedition-media--checklist,
