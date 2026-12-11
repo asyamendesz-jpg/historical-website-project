@@ -1732,6 +1732,134 @@ a.expedition:focus-visible {
   transform: none;
 }
 
+.expedition-cover img.expedition-media--checklist,
+.expedition-media--checklist {
+  background-color: #f3f6fb;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.expedition-cover img.expedition-media--voice,
+.expedition-media--voice {
+  background-color: #f4f3ee;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.expedition--proof .expedition-media--checklist,
+.expedition--proof:hover .expedition-media--checklist,
+.expedition--proof:focus-within .expedition-media--checklist,
+.expedition--proof .expedition-media--voice,
+.expedition--proof:hover .expedition-media--voice,
+.expedition--proof:focus-within .expedition-media--voice {
+  transform: none;
+}
+
+.expedition-cover--btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.expedition-link--btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.screens-dialog {
+  width: min(920px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid rgba(25, 34, 48, 0.14);
+  border-radius: 18px;
+  background: #f8f6f1;
+  color: #1c2430;
+  box-shadow: 0 24px 60px rgba(15, 23, 35, 0.28);
+}
+
+.screens-dialog::backdrop {
+  background: rgba(15, 23, 35, 0.62);
+}
+
+.screens-dialog__inner {
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.screens-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.screens-dialog__kicker {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.screens-dialog__head h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.screens-dialog__close {
+  border: 1px solid rgba(25, 34, 48, 0.18);
+  background: #ffffff;
+  color: #1c2430;
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.screens-dialog__stage {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.screens-dialog__stage img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid rgba(25, 34, 48, 0.12);
+  background: #f4f3ee;
+}
+
+.screens-dialog__stage figcaption {
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.screens-dialog__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.screens-dialog__counter {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
 .expedition:hover .expedition-media,
 .expedition:focus-within .expedition-media {
   transform: scale(1);

@@ -1043,6 +1043,79 @@ function initHashLanding(reduced) {
   });
 }
 
+const PROJECT_SCREENS = {
+  "voice-to-text": {
+    title: "Из голоса — в текст",
+    items: [
+      {
+        src: "images/voice-to-text-screen-1.png?v=20261211a",
+        alt: "Интерфейс приложения «Из голоса — в текст» — подключение Deepgram и управление ключом API",
+        caption: "Экран 1 из 2: подключение Deepgram и управление ключом API."
+      },
+      {
+        src: "images/voice-to-text-screen-2.png?v=20261211a",
+        alt: "Интерфейс приложения «Из голоса — в текст» — загрузка аудио, выбор языка и разделение говорящих",
+        caption: "Экран 2 из 2: загрузка MP3/WAV/M4A/OGG до 20 МиБ, выбор языка и разделение говорящих."
+      }
+    ]
+  }
+};
+
+function initScreensDialog() {
+  const dialog = $("#screens-dialog");
+  const img = $("#screens-dialog-img");
+  const titleEl = $("#screens-dialog-title");
+  const captionEl = $("#screens-dialog-caption");
+  const counterEl = $("#screens-dialog-counter");
+  if (!dialog || !img) return;
+
+  let currentKey = "voice-to-text";
+  let currentIdx = 0;
+
+  function renderSlide() {
+    const gallery = PROJECT_SCREENS[currentKey];
+    if (!gallery || !gallery.items.length) return;
+    const total = gallery.items.length;
+    currentIdx = ((currentIdx % total) + total) % total;
+    const slide = gallery.items[currentIdx];
+    if (titleEl) titleEl.textContent = gallery.title;
+    img.src = slide.src;
+    img.alt = slide.alt;
+    if (captionEl) captionEl.textContent = slide.caption;
+    if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${total}`;
+  }
+
+  document.addEventListener("click", (event) => {
+    const openBtn = event.target instanceof Element ? event.target.closest("[data-screens-open]") : null;
+    if (openBtn) {
+      const key = openBtn.getAttribute("data-screens-open");
+      if (key && PROJECT_SCREENS[key]) {
+        currentKey = key;
+        currentIdx = 0;
+        renderSlide();
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+      }
+      return;
+    }
+    if (event.target instanceof Element && event.target.closest("[data-screens-close]")) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+      return;
+    }
+    const stepBtn = event.target instanceof Element ? event.target.closest("[data-screens-step]") : null;
+    if (stepBtn) {
+      currentIdx += Number(stepBtn.getAttribute("data-screens-step") || 0);
+      renderSlide();
+      return;
+    }
+    if (event.target === dialog) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+  });
+}
+
 function boot() {
   const reduced = prefersReducedMotion();
   initYear();
@@ -1054,6 +1127,7 @@ function boot() {
   initTrack();
   initFormContext();
   initPortfolioFilters();
+  initScreensDialog();
   initLyusyaTriggers(reduced);
   initMobileCta();
   initAnchorNav(reduced);
