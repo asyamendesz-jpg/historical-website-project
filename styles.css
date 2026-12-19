@@ -1542,6 +1542,15 @@ a.expedition:focus-visible {
   color: var(--ink-soft);
 }
 
+.case-layers dd ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.case-layers dd li {
+  margin: 0 0 0.12rem;
+}
+
 .expedition-actions {
   display: flex;
   flex-wrap: wrap;

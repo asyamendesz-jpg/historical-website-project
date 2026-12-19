@@ -12,6 +12,7 @@
 ## Маршруты проектов
 
 - [Портал «Внеклассное чтение»](https://asyamendes.ru/) — книжные экспедиции, маршрут читателя, аудио и PDF-испытания
+- [Подборщик песен](https://portfo.ru/podborschik-pesen.html) — интерактивный подбор вокального репертуара, каталог из 111 произведений
 - [Шёлковый путь](https://asyamendesz-jpg.github.io/The-Silk-Road/)
 - [Подводная Атлантида Китая](https://asyamendesz-jpg.github.io/Atlantis-China/)
 - [Какой вы алхимик?](https://asyamendesz-jpg.github.io/The-Alchemist-Quiz/)
@@ -52,7 +53,7 @@ npx --yes serve .
 
 ## Фильтры портфолио
 
-Кнопки в `#expeditions` пишут `?category=` в URL (`sites`, `quizzes`, `games`, `products`). Ссылка с услуги выглядит как `?category=sites#expeditions`. Без JavaScript видны все 10 работ. С фильтром скрытые карточки получают `display: none` и `inert`; прямая ссылка `#case-...` показывает карточку даже вне текущей категории. Счётчик и сброс («Все работы») живут в `script.js`.
+Кнопки в `#expeditions` пишут `?category=` в URL (`sites`, `quizzes`, `games`, `products`). Ссылка с услуги выглядит как `?category=sites#expeditions`. Без JavaScript видны все карточки. С фильтром скрытые карточки получают `display: none` и `inert`; прямая ссылка `#case-...` показывает карточку даже вне текущей категории. Счётчик и сброс («Все работы») живут в `script.js`.
 
 ## Контекст формы
 
